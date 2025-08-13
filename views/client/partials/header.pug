@@ -6,7 +6,7 @@ header.header
       .col-3 
         .inner-logo 
           a(href="/")
-            img(src="/images/logo.svg", alt="Logo")
+            img(src=settingGeneral.logo, alt=settingGeneral.websiteName)
       
       .col-5 
         form(
@@ -37,6 +37,8 @@ header.header
             li 
               a(href="/cart") Gio hang (#{miniCart ? miniCart.totalQuantity : 0})
             if(user)
+              li 
+                a(href="/user/info") #{user.fullName}
               li 
                 a(href="/user/logout") Dang xuat 
             else 

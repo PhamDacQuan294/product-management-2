@@ -1,6 +1,7 @@
 const md5 = require("md5");
 const User = require("../../models/user.model");
 const ForgotPassword = require("../../models/forgot-password.model");
+const Cart = require("../../models/cart.model");
 
 const generateHelper= require("../../helpers/generate");
 const sendMailHelper= require("../../helpers/sendMail");
@@ -67,6 +68,20 @@ module.exports.loginPost = async (req, res) => {
     req.flash("error", "Tai khoan dang bi khoa!");
     res.redirect("/user/login");
     return;
+  }
+
+  const cart = await Cart.findOne({
+    user_id: user.id,
+  })
+
+  if(cart) {
+    res.cookie("cartId", cart.id);
+  } else {
+    await Cart.updateOne({
+      _id: req.cookies.cartId
+    }, {
+      user_id: user.id
+    });
   }
 
   res.cookie("tokenUser", user.tokenUser);
@@ -179,4 +194,11 @@ module.exports.resetPasswordPost = async (req, res) => {
   })
 
   res.redirect("/");
+}
+
+// [GET] /user/info
+module.exports.info = (req, res) => {
+  res.render("client/pages/user/info",{
+    pageTitle: "Thong tin tai khoan",
+  });
 }
